@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Portal - Chitkara University</title>
+</head>
+
+<body>
+    <header>
+        <img src="Assets/unilogo.png" align="left" width="200px">
+        <h1 align="center">Chitkara University</h1>
+        <h2 align="center">Online Student Registration Portal</h2>
+        <p align="center">Department of Computer Science and Engineering | Session 2026-2027</p>
+
+        <hr>
+
+        <p>
+            Welcome to the online registration portal. Please fill in all the sections of the form below
+            with correct information. The details you provide will be used to create your student record
+            for the first semester of the B.E. programme.
+        </p>
+    </header>
+    <main>
+        <form action="#" method="post">
+
+            <table>
+                <tr>
+                    <td>
+                        <fieldset>
+                            <legend><b>Section 1: Personal Information</b></legend>
+                            <p>
+                                <label for="fname">First Name:</label>
+                                <input type="text" id="fname" name="fname" size="30" placeholder="Enter first name">
+                            </p>
+                            <p>
+                                <label for="lname">Last Name:</label>
+                                <input type="text" id="lname" name="lname" size="30" placeholder="Enter last name">
+                            </p>
+                            <p>
+                                <label for="dob">Date of Birth:</label>
+                                <input type="date" id="dob" name="dob">
+                            </p>
+                            <p>
+                                <label for="email">Email Address:</label>
+                                <input type="email" id="email" name="email" size="35" placeholder="name@example.com">
+                            </p>
+                            <p>
+                                <label for="phone">Mobile Number:</label>
+                                <input type="tel" id="phone" name="phone" size="20" placeholder="Enter mobile number">
+                            </p>
+                            <p>
+                                Gender:
+                                <input type="radio" id="male" name="gender" value="male">
+                                <label for="male">Male</label>
+                                <input type="radio" id="female" name="gender" value="female">
+                                <label for="female">Female</label>
+                                <input type="radio" id="other" name="gender" value="other">
+                                <label for="other">Other</label>
+                            </p>
+                        </fieldset>
+                        <fieldset>
+                            <legend><b>Section 4: Address Details</b></legend>
+                            <p>
+                                <label for="address">Permanent Address:</label><br>
+                                <textarea id="address" name="address" rows="5" cols="40"
+                                    placeholder="Enter house number, street and locality"></textarea>
+                            </p>
+                            <p>
+                                <label for="city">City:</label>
+                                <input type="text" id="city" name="city" size="25">
+                            </p>
+                            <p>
+                                <label for="state">State:</label>
+                                <select id="state" name="state">
+                                    <option value="">-- Select State --</option>
+                                    <option value="punjab">Punjab</option>
+                                    <option value="haryana">Haryana</option>
+                                    <option value="himachal">Himachal Pradesh</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </p>
+                            <p>
+                                <label for="pin">PIN Code:</label>
+                                <input type="text" id="pin" name="pin" size="10">
+                            </p>
+                        </fieldset>
+                        <p align="center">
+                            <button type="submit">Register</button>
+                            <input type="reset" value="Clear Form">
+                            <input type="button" value="Cancel">
+                        </p>
+                    </td>
+                    <br>
+                    <td>
+                        <fieldset>
+                            <legend><b>Section 2: Account Details</b></legend>
+                            <p>
+                                <label for="username">Username:</label>
+                                <input type="text" id="username" name="username" size="25"
+                                    placeholder="Choose a username">
+                            </p>
+                            <p>
+                                <label for="pass">Password:</label>
+                                <input type="password" id="pass" name="pass" size="25" placeholder="Enter password">
+                            </p>
+                            <p>
+                                <label for="cpass">Confirm Password:</label>
+                                <input type="password" id="cpass" name="cpass" size="25"
+                                    placeholder="Re-enter password">
+                            </p>
+                        </fieldset>
+                        <fieldset>
+                            <legend><b>Section 3: Academic Details</b></legend>
+                            <p>
+                                <label for="programme">Programme:</label>
+                                <select id="programme" name="programme">
+                                    <option value="">-- Select Programme --</option>
+                                    <option value="be-cse">B.E. Computer Science and Engineering</option>
+                                    <option value="be-ece">B.E. Electronics and Communication</option>
+                                    <option value="be-me">B.E. Mechanical Engineering</option>
+                                    <option value="be-ce">B.E. Civil Engineering</option>
+                                </select>
+                            </p>
+                            <p>
+                                <label for="semester">Semester:</label>
+                                <select id="semester" name="semester">
+                                    <option value="1" selected>1st Semester</option>
+                                    <option value="2">2nd Semester</option>
+                                    <option value="3">3rd Semester</option>
+                                </select>
+                            </p>
+                            <p>
+                                <label for="board">Class 12 Board:</label>
+                                <select id="board" name="board">
+                                    <option value="">-- Select Board --</option>
+                                    <option value="cbse">CBSE</option>
+                                    <option value="icse">ICSE</option>
+                                    <option value="pseb">PSEB</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </p>
+                            <p>
+                                <label for="marks">Class 12 Percentage:</label>
+                                <input type="text" id="marks" name="marks" size="10" placeholder="e.g. 85">
+                            </p>
+                            <p>
+                                Areas of Interest:<br>
+                                <input type="checkbox" id="web" name="interest" value="web">
+                                <label for="web">Web Development</label><br>
+                                <input type="checkbox" id="ai" name="interest" value="ai">
+                                <label for="ai">Artificial Intelligence</label><br>
+                                <input type="checkbox" id="data" name="interest" value="data">
+                                <label for="data">Data Science</label><br>
+                                <input type="checkbox" id="cyber" name="interest" value="cyber">
+                                <label for="cyber">Cyber Security</label><br>
+                                <input type="checkbox" id="games" name="interest" value="games">
+                                <label for="games">Game Development</label>
+                            </p>
+                        </fieldset>
+                    </td>
+                </tr>
+            </table>
+
+        </form>
+    </main>
+</body>
+
+</html>

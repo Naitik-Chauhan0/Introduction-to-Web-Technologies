@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Accessible student portal for course selection, fee details and semester registration.">
+    <title>Course and Fee Registration - Chitkara University Student Portal</title>
+</head>
+
+<body>
+
+    <!-- Skip link: first focusable item, lets keyboard users jump past the menu -->
+    <a href="#main">Skip to main content</a>
+
+    <header>
+        <table>
+            <tr>
+                <td>
+                    <p align="center">
+                        <img src="Assets/unilogo.png" alt="Chitkara University Student Portal logo" width="200"
+                            height="50">
+                    </p>
+                    <h1 align="center">Semester Registration and Fee Payment</h1>
+                </td>
+                <td>
+                    <section aria-labelledby="student-heading">
+                        <h2 id="student-heading">Student Details</h2>
+                        <table role="presentation" cellpadding="2" cellspacing="0">
+                            <tr>
+                                <td valign="top">
+                                    <img src="Assets/photo.jpeg" alt="Profile photo placeholder for Naitik Chauhan"
+                                        width="150">
+                                </td>
+                                <td valign="top">
+                                    <dl>
+                                        <dt><b>Student Name</b></dt>
+                                        <dd>Naitik Chauhan</dd>
+                                        <dt><b><abbr title="Unique Identification Number">UID</abbr></b></dt>
+                                        <dd>2610990191</dd>
+                                        <dt><b>Status</b></dt>
+                                        <dd>Active, Session 2026-27</dd>
+                                    </dl>
+                                </td>
+                            </tr>
+                        </table>
+                    </section>
+                </td>
+            </tr>
+        </table>
+
+        <nav aria-label="Main navigation">
+            <p align="center">
+                <a href="#instructions">Instructions</a> |
+                <a href="#courses">Select Courses</a> |
+                <a href="#fees">Fee Structure</a> |
+                <a href="#registration">Registration Form</a> |
+                <a href="#help">Help Desk</a>
+            </p>
+        </nav>
+    </header>
+    <hr>
+
+    <main id="main" tabindex="-1">
+
+        <section id="instructions" aria-labelledby="instructions-heading">
+            <h2 id="instructions-heading">1. Instructions</h2>
+            <ul>
+                <li>Ensure all core subjects for your branch are selected before choosing electives.</li>
+                <li>Once submitted, course changes require academic advisor approval.</li>
+                <li>Fields marked <b>(required)</b> are compulsory. Use the Tab key to move between fields.</li>
+            </ul>
+        </section>
+        <hr>
+
+        <section id="courses" aria-labelledby="courses-heading">
+            <h2 id="courses-heading">2. Available Elective Courses</h2>
+            <form action="#" method="post" aria-label="Elective course selection">
+                <table border="1" width="100%" cellpadding="5" cellspacing="0">
+                    <caption><b>Elective courses for the upcoming term (tick the box beside each course you want)</b>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Course</th>
+                            <th scope="col">Course Code</th>
+                            <th scope="col">Credits</th>
+                            <th scope="col">Slot</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" id="c1" name="course" value="INT401"> <label for="c1">Advanced
+                                    Web Technologies</label></td>
+                            <td>INT401</td>
+                            <td align="center">4</td>
+                            <td align="center">Morning</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" id="c2" name="course" value="CSE402"> <label for="c2">Cloud
+                                    Computing Basics</label></td>
+                            <td>CSE402</td>
+                            <td align="center">4</td>
+                            <td align="center">Evening</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" id="c3" name="course" value="AI403"> <label for="c3">Introduction
+                                    to Artificial Intelligence</label></td>
+                            <td>AI403</td>
+                            <td align="center">4</td>
+                            <td align="center">Morning</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </form>
+        </section>
+
+        <section id="fees" aria-labelledby="fees-heading">
+            <h2 id="fees-heading">3. Semester Fee Summary</h2>
+            <table border="1" width="100%" cellpadding="5" cellspacing="0">
+                <caption><b>Tuition and other fees for the current session, in Indian Rupees (INR)</b></caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Fee Head</th>
+                        <th scope="col">Amount (INR)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row" align="left">Tuition Fee</th>
+                        <td>Rs. 85,000</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" align="left">Examination Fee</th>
+                        <td>Rs. 5,000</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" align="left">Library and Lab Security</th>
+                        <td>Rs. 3,000</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row" align="left">Total Payable</th>
+                        <td><b>Rs. 93,000</b></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+        <hr>
+        <table>
+            <tr>
+                <td>
+                    <section id="registration" aria-labelledby="registration-heading">
+                        <h2 id="registration-heading">4. Final Registration and Query Form</h2>
+                        <p>Please fill in your details to confirm your semester choices and send any special remarks.
+                        </p>
+
+                        <form action="#" method="post">
+                            <fieldset>
+                                <legend><b>Registration details</b></legend>
+
+                                <p>
+                                    <label for="fullname">Full Student Name <b>(required)</b>:</label><br>
+                                    <input type="text" id="fullname" name="fullname" size="50" required
+                                        aria-required="true" autocomplete="name" aria-describedby="name-hint">
+                                    <br><small id="name-hint">Enter your name exactly as on your identity card.</small>
+                                </p>
+
+                                <p>
+                                    <label for="uid">UID <b>(required)</b>:</label><br>
+                                    <input type="text" id="uid" name="uid" size="15" required aria-required="true"
+                                        pattern="[0-9]{9}" inputmode="numeric" aria-describedby="uid-hint"
+                                        title="Enter your 9 digit UID">
+                                    <br><small id="uid-hint">Nine digits, for example 211099123.</small>
+                                </p>
+
+                                <p>
+                                    <label for="branch">Department or Branch <b>(required)</b>:</label><br>
+                                    <select id="branch" name="branch" required aria-required="true">
+                                        <option value="">-- Select your branch --</option>
+                                        <option value="cse">Computer Science and Engineering</option>
+                                        <option value="ece">Electronics and Communication</option>
+                                        <option value="mech">Mechanical Engineering</option>
+                                        <option value="civil">Civil Engineering</option>
+                                    </select>
+                                </p>
+
+                                <fieldset>
+                                    <legend>Preferred Payment Mode <b>(required)</b></legend>
+                                    <input type="radio" id="online" name="payment" value="online" required>
+                                    <label for="online">Net Banking, UPI or Credit Card</label><br>
+                                    <input type="radio" id="challan" name="payment" value="challan">
+                                    <label for="challan">Bank Fee Challan</label>
+                                </fieldset>
+
+                                <p>
+                                    <label for="remarks">Special Requests or Feedback Message:</label><br>
+                                    <textarea id="remarks" name="remarks" rows="3" cols="40" maxlength="300"
+                                        aria-describedby="remarks-hint"></textarea>
+                                    <br><small id="remarks-hint">Optional. Maximum 300 characters.</small>
+                                </p>
+
+                                <p>
+                                    <input type="checkbox" id="confirm" name="confirm" value="yes" required
+                                        aria-required="true">
+                                    <label for="confirm">I confirm that the details above are correct
+                                        <b>(required)</b>.</label>
+                                </p>
+
+                                <p>
+                                    <button type="submit">Submit Registration</button>
+                                    <button type="reset">Reset Form</button>
+                                </p>
+                            </fieldset>
+                        </form>
+
+                        <p role="status" aria-live="polite"><b>Form status:</b> Messages about your submission will
+                            appear here.</p>
+                    </section>
+                </td>
+                <td>
+                    <hr>
+                    <aside aria-labelledby="checklist-heading">
+                        <h2 id="checklist-heading"><span role="img" aria-label="Checklist">&#128203;</span> Registration
+                            Checklist
+                        </h2>
+                        <ul>
+                            <li>Verify your UID before clicking submit.</li>
+                            <li>Keep your bank transaction reference ready if paying by challan.</li>
+                            <li>Check your registered email for the fee receipt within 2 hours.</li>
+                        </ul>
+                        <p><b>Need help?</b> If your branch is not listed in the dropdown menu, contact the academic
+                            cell before
+                            submitting the form.</p>
+                    </aside>
+
+                    <section id="help" aria-labelledby="help-heading">
+                        <h2 id="help-heading">5. Student Support and Help Desk</h2>
+                        <p>Facing issues with course selection or fee payments? Use the guidelines below:</p>
+                        <ol>
+                            <li>For failed transactions, allow 3 to 5 working days for the refund.</li>
+                            <li>Turn off your browser's popup blocker before downloading fee receipts.</li>
+                            <li>The helpline is open Monday to Saturday, 9:00 AM to 5:00 PM, at the main campus computer
+                                lab.</li>
+                        </ol>
+                    </section>
+                </td>
+            </tr>
+        </table>
+
+    </main>
+    <hr>
+
+    <footer>
+        <p align="center">&copy; 2026 Chitkara University | Student Portal System | All Rights Reserved | <a
+                href="#main">Back to top of page</a></p>
+    </footer>
+
+</body>
+
+</html>
