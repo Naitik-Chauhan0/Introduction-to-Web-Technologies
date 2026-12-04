@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Fundamentals — Inline, Internal &amp; External</title>
+
+  <!-- 1. EXTERNAL CSS: Standard link to a separate style.css file -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 2. INTERNAL CSS: Written inside <style> in the <head> -->
+  <style>
+    /* Element Selector */
+    h2 {
+      color: #0f172a;
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    /* Class Selector */
+    .subtitle {
+      color: #475569;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    /* ID Selector */
+    #main-banner {
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 26px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Grouping Selector */
+    .swatch, .unit-bar {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Attribute Selector */
+    span[data-type="priority"] {
+      background-color: #fef3c7;
+      color: #92400e;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+
+    /* Table Layout for Side-by-Side Sections */
+    .layout-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0;
+      margin-bottom: 20px;
+    }
+
+    .layout-cell {
+      width: 50%;
+      vertical-align: top;
+    }
+
+    .left-cell {
+      padding-right: 10px;
+    }
+
+    .right-cell {
+      padding-left: 10px;
+    }
+
+    /* Typography & Text Styling */
+    .typo-sample {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.8;
+      letter-spacing: 0.5px;
+      text-align: left;
+      text-decoration: underline;
+      text-transform: capitalize;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+      color: #334155;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ID Selector + Text Shadow -->
+    <header id="main-banner">
+      <h1 style="font-size: 2rem; letter-spacing: 1px; text-shadow: 2px 2px 4px rgba(0,0,0,0.4);">
+        CSS Styling &amp; Typography Showcase
+      </h1>
+      <p style="color: #cbd5e1; margin-top: 6px;">
+        Demonstrating External, Internal, and Inline CSS with Selectors, Colors, Units &amp; Text Styling
+      </p>
+    </header>
+
+    <!-- Section 1: Cascade Priority -->
+    <section class="section-card">
+      <h2>1. Inline, Internal &amp; External CSS Priority</h2>
+      <p class="subtitle">
+        Cascade order: <span data-type="priority">Inline &gt; Internal &gt; External</span>
+      </p>
+      <p style="color: #dc2626; font-weight: bold; background-color: #fef2f2; padding: 12px; border-left: 4px solid #dc2626; border-radius: 6px;">
+        This paragraph uses <strong>Inline CSS</strong> (<code>style="..."</code>), which overrides both internal and external rules.
+      </p>
+    </section>
+
+    <!-- Side-by-Side Table: Section 2 (Colors) & Section 3 (Units) -->
+    <table class="layout-table">
+      <tr>
+        <!-- Left Column: CSS Color Formats -->
+        <td class="layout-cell left-cell">
+          <section class="section-card" style="margin-bottom: 0; height: 100%;">
+            <h2>2. CSS Color Formats</h2>
+            <div class="swatch" style="background-color: teal; color: white;">Named Color: teal</div>
+            <div class="swatch" style="background-color: #1e293b; color: #f8fafc;">HEX Color: #1e293b</div>
+            <div class="swatch" style="background-color: rgb(79, 70, 229); color: white;">RGB Color: rgb(79, 70, 229)</div>
+            <div class="swatch" style="background-color: rgba(79, 70, 229, 0.15); color: #312e81;">RGBA: rgba(79, 70, 229, 0.15)</div>
+            <div class="swatch" style="background-color: hsl(160, 84%, 39%); color: white; margin-bottom: 0;">HSL Color: hsl(160, 84%, 39%)</div>
+          </section>
+        </td>
+
+        <!-- Right Column: CSS Units -->
+        <td class="layout-cell right-cell">
+          <section class="section-card" style="margin-bottom: 0; height: 100%;">
+            <h2>3. Absolute &amp; Relative CSS Units</h2>
+            <div class="unit-bar" style="width: 240px; background-color: #e0e7ff; color: #1e1b4b;">240px (Absolute Pixels)</div>
+            <div class="unit-bar" style="width: 190pt; background-color: #dbeafe; color: #1e3a8a;">190pt (Absolute Points)</div>
+            <div class="unit-bar" style="width: 18rem; background-color: #dcfce7; color: #14532d;">18rem (Root &lt;html&gt; font-size)</div>
+            <div class="unit-bar" style="width: 85%; background-color: #fef3c7; color: #78350f;">85% (Parent cell width)</div>
+            <div class="unit-bar" style="width: 25vw; background-color: #fae8ff; color: #581c87; margin-bottom: 0;">25vw (Viewport Width)</div>
+          </section>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Section 4: Typography & Text Styling -->
+    <section class="section-card">
+      <h2>4. Typography &amp; Text Properties</h2>
+      <p class="typo-sample">
+        styled with Georgia serif font, italic style, 1.8 line-height, letter-spacing, underline decoration, capitalize transform, and subtle text-shadow.
+      </p>
+    </section>
+  </div>
+</body>
+</html>

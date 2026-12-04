@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Leaf - Pure Veg Menu</title>
+  <style>
+    /* Reset & Full-Viewport Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      /* Built-in System Sans-Serif Font Stack */
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #faf8f5;
+      color: #1f2937;
+      min-height: 100vh;
+      width: 100%;
+      /* 1. DIRECTION: Stack header, main menu, and footer vertically */
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Built-in Serif Typography for Headings */
+    h1, h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    /* Edge-to-Edge Header */
+    header {
+      background-color: #2e7d32;
+      color: #ffffff;
+      padding: 1.15rem 1.75rem;
+      /* 2. ALIGNMENT & SPACING: Horizontal row, items centered vertically, pushed to edges */
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .pure-veg-badge {
+      background-color: #ffffff;
+      color: #2e7d32;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Main Catalogue Area - Expands to fill all remaining vertical space */
+    main {
+      /* 3. SIZING: Grows to fill viewport height between header and footer */
+      flex: 1 0 auto;
+      width: 100%;
+      padding: 1.25rem;
+      /* 4. WRAPPING & SPACING: Responsive multi-row grid with consistent gaps */
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-content: stretch;
+    }
+
+    /* Individual Dish Card */
+    .menu-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      /* 5. SIZING & DIRECTION: Grow (1), Shrink (1), Base width (280px) to fill every corner */
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Compact Dish Image */
+    .dish-img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      background-color: #e8f5e9;
+      display: block;
+    }
+
+    /* Card Content Container */
+    .card-body {
+      padding: 1.1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .dish-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Standard Indian FSSAI Pure Veg Symbol */
+    .veg-icon {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #2e7d32;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .veg-icon::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background-color: #2e7d32;
+      border-radius: 50%;
+    }
+
+    .dish-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .dish-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2e7d32;
+      white-space: nowrap;
+    }
+
+    .dish-desc {
+      font-size: 0.875rem;
+      color: #4b5563;
+      line-height: 1.45;
+      margin-top: 0.45rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.55rem;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .category-tag {
+      background-color: #eef7ee;
+      color: #2e7d32;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Edge-to-Edge Footer */
+    footer {
+      background-color: #1f2937;
+      color: #d1d5db;
+      padding: 0.95rem 1.75rem;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="brand">
+      <h1>Green Leaf Kitchen</h1>
+    </div>
+    <span class="pure-veg-badge">100% Pure Vegetarian</span>
+  </header>
+
+  <!-- Responsive Flexbox Food Catalogue -->
+  <main>
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80"
+        alt="Char-grilled Paneer Tikka skewers"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Paneer+Tikka'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Paneer Tikka</h2>
+            </div>
+            <span class="dish-price">₹240</span>
+          </div>
+          <p class="dish-desc">Char-grilled cottage cheese cubes marinated in spiced yogurt, bell peppers, and onions.</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">Starter</span>
+          <span>280 kcal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=600&q=80"
+        alt="Crispy South Indian Masala Dosa with chutneys"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Masala+Dosa'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Masala Dosa</h2>
+            </div>
+            <span class="dish-price">₹150</span>
+          </div>
+          <p class="dish-desc">Crispy fermented rice crepe stuffed with tempered potato masala, served with sambar and coconut chutney.</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">South Indian</span>
+          <span>350 kcal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"
+        alt="Crispy Vegetable Samosas with mint chutney"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Punjabi+Samosa'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Punjabi Samosa</h2>
+            </div>
+            <span class="dish-price">₹120</span>
+          </div>
+          <p class="dish-desc">Golden flaky pastry pockets filled with spiced potatoes, green peas, and roasted cumin, served with mint chutney.</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">Street Snack</span>
+          <span>310 kcal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80"
+        alt="Aromatic Subz Dum Biryani in clay pot"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Subz+Dum+Biryani'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Subz Dum Biryani</h2>
+            </div>
+            <span class="dish-price">₹220</span>
+          </div>
+          <p class="dish-desc">Fragrant long-grain basmati rice slow-cooked with seasonal vegetables, saffron, and mint raita.</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">Rice & Biryani</span>
+          <span>410 kcal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80"
+        alt="Traditional Indian Vegetarian Thali platter"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Royal+Veg+Thali'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Royal Veg Thali</h2>
+            </div>
+            <span class="dish-price">₹280</span>
+          </div>
+          <p class="dish-desc">Wholesome platter with dal tadka, paneer curry, seasonal sabzi, jeera rice, rotis, pickle, and sweet.</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">North Indian</span>
+          <span>540 kcal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80"
+        alt="Wood-fired Margherita Pizza with basil"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Margherita+Pizza'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Margherita Pizza</h2>
+            </div>
+            <span class="dish-price">₹290</span>
+          </div>
+          <p class="dish-desc">Wood-fired thin crust topped with San Marzano tomato sauce, fresh mozzarella, and sweet basil leaves.</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">Italian</span>
+          <span>450 kcal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80"
+        alt="Wok-tossed Veg Hakka Noodles"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Veg+Hakka+Noodles'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Veg Hakka Noodles</h2>
+            </div>
+            <span class="dish-price">₹190</span>
+          </div>
+          <p class="dish-desc">Wok-tossed noodles with julienned carrots, cabbage, capsicum, spring onions, and light soy sauce.</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">Indo-Chinese</span>
+          <span>360 kcal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=600&q=80"
+        alt="Warm Gulab Jamun in rose sugar syrup"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Gulab+Jamun'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Gulab Jamun</h2>
+            </div>
+            <span class="dish-price">₹110</span>
+          </div>
+          <p class="dish-desc">Warm, soft khoya dumplings soaked in fragrant cardamom and rose-water sugar syrup (2 pieces).</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">Dessert</span>
+          <span>260 kcal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img
+        class="dish-img"
+        src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80"
+        alt="Steamed Idli Sambar with coconut chutney"
+        onerror="this.src='https://placehold.co/600x300/e8f5e9/2e7d32?text=Idli+Sambar'"
+      >
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <div class="dish-title-wrap">
+              <span class="veg-icon" title="Vegetarian"></span>
+              <h2 class="dish-name">Idli Sambar</h2>
+            </div>
+            <span class="dish-price">₹120</span>
+          </div>
+          <p class="dish-desc">Soft steamed rice-lentil cakes served with piping hot drumstick sambar and freshly ground coconut chutney.</p>
+        </div>
+        <div class="card-footer">
+          <span class="category-tag">South Indian</span>
+          <span>240 kcal</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <span>Open Daily: 11:00 AM – 11:00 PM</span>
+    <span>Freshly Prepared • Pure Vegetarian Kitchen</span>
+  </footer>
+
+</body>
+</html>
