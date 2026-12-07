@@ -1,0 +1,56 @@
+Client-Server Architecture and Observing HTTP Requests and Responses
+
+Introduction to Web Technologies
+1. Introduction
+Almost every service we use on the internet, such as websites, online banking, email, video streaming and student portals, works on the client-server model. In this model, the work is divided between two kinds of computers: the ones that ask for a service and the ones that provide it. Understanding this model is the first step in learning how the web works.
+2. What is Client-Server Architecture?
+Client-server architecture is a computing model in which a client sends a request for a service or resource, and a server receives that request, processes it and sends back a response. The client and the server are usually different machines connected through a network, such as the internet or a local network, and they follow common rules called protocols. On the web, this protocol is HTTP.
+ 
+
+3. Main Components
+•	Client: A device or program that starts the communication and asks for a service. Web browsers, mobile apps and email programs are common clients. The client does not store the shared data itself; it only requests and displays it.
+•	Server: A powerful computer or program that waits for requests, processes them and returns results. A single server can handle requests from thousands of clients at the same time. Examples are web servers, mail servers and file servers.
+•	Database: Stores information such as user accounts, product details, attendance and results. The server reads from and writes to the database whenever a request needs data.
+•	Network: The connection, such as the internet, Wi-Fi or a local network, that carries requests from clients to the server and responses back to the clients.
+4. How Client-Server Communication Works
+1.	The user types a website address or clicks a link in the browser.
+2.	The browser finds the server's address and sends a request to it over the network.
+3.	The server receives the request and processes it. If needed, it collects data from the database.
+4.	The server sends a response back to the client, containing the requested page or data.
+5.	The browser receives the response and shows the result to the user.
+For example, when a student opens an online result portal, the browser sends a request to the college server. The server finds the student's result in its database and sends it back, and the browser displays it on the screen.
+ 
+
+5. Types of Client-Server Architecture
+•	Two-tier: The client communicates directly with the server or database. It is simple and suitable for small applications, such as a desktop program connected to a database.
+•	Three-tier: The system is split into a presentation layer (the client interface), an application layer (the server that holds the business logic) and a data layer (the database). Most websites use this design because it is easier to manage and more secure.
+•	N-tier: Large systems add further layers, such as separate servers for security, caching or payments, so that each part can grow independently.
+6. Advantages and Limitations
+Advantages
+•	Data and services are managed centrally, which makes updates and backups easier.
+•	Many clients can share the same resources at the same time.
+•	Security and access control can be handled in one place, on the server.
+•	The system can be scaled by upgrading or adding servers as users increase.
+Limitations
+•	If the server fails, all clients lose the service.
+•	Too many requests at once can overload the server and slow it down.
+•	The system depends on a working network connection.
+•	Servers need regular maintenance, monitoring and protection from attacks.
+7. Real-Life Examples
+Online banking apps, shopping websites, email services, cloud storage, video streaming platforms and college portals all use client-server architecture. In each case, the user's device is the client and a company's computer system is the server.
+8. Observing HTTP Requests and Responses Using Browser Developer Tools
+Every client-server exchange on the web is made of an HTTP request and an HTTP response. Browser developer tools let us see these messages. The steps below use Google Chrome, but other browsers work in a very similar way.
+Steps
+1.	Open the browser and visit a website, for example example.com.
+2.	Press F12, or Ctrl + Shift + I, to open Developer Tools.
+3.	Click the Network tab.
+4.	Reload the page by pressing F5, so that every request is recorded.
+5.	Click any request in the list to see its details.
+ 
+
+What We Observe
+•	Request: the URL that was asked for and the method used, usually GET when a page is opened.
+•	Response: the status code from the server, such as 200 OK when the request succeeds or 404 Not Found when the resource is missing, along with the type of content returned.
+•	Timing: how long each request took, which shows slow resources.
+9. Conclusion
+Client-server architecture divides work between clients that request services and servers that provide them. This design lets many users share data and services reliably, and it is the foundation of the modern web. Using the Network tab of the browser developer tools, we can watch this process happen and see the requests sent by the client and the responses returned by the server.
