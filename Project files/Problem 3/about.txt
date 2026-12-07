@@ -1,0 +1,5 @@
+Build a department webpage using semantic HTML5 elements such as <header>, <nav>, <section>, <article>, <aside>, and <footer>
+
+About this Project Problem : In this project ,we had to create a department webpaeg using semantics .
+ 
+I created a simple webpage about my department in Chitkara University and added things like 'About','Notice Board' and 'News And Events' and few other sections.
