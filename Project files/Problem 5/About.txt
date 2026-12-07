@@ -1,0 +1,3 @@
+Create a college event webpage incorporating images, audio, and videousingappropriate HTML5 elements and attributes.
+
+In this project problem,We had asked to create an event web page. For that I took the latest event that was held in our college, which was organized by a club, and made a web page for that, including images, audios and videos.

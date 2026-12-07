@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — Aarav Sharma</title>
+  <style>
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: #334155;
+      line-height: 1.55;
+      background-color: #f1f5f9;
+      padding: 20px;
+    }
+
+    /* Grouping Combined Selector (h1, h2, h3) */
+    h1, h2, h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #0f172a;
+    }
+
+    h2 {
+      font-size: 18px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    p {
+      /* Element Selector (Specificity: 0,0,1) */
+      color: #334155;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+
+    a {
+      /* Explicit inheritance: links do not inherit text color by default */
+      color: inherit;
+      text-decoration: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+   
+    #page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    #profile-header {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 26px 28px;
+      border-radius: 12px;
+      border-bottom: 4px solid #4f46e5;
+      margin-bottom: 20px;
+    }
+
+    #student-name {
+      color: #ffffff;
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+
+    #cgpa-highlight {
+      display: inline-block;
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    
+    .profile-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 20px;
+      background-color: #e0e7ff;
+      color: #3730a3;
+      margin-right: 6px;
+      margin-top: 6px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      margin: 4px 6px 4px 0;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* =====================================================================
+       4. COMBINED SELECTORS
+       - Direct Child (>)
+       - Descendant (space)
+       - Adjacent Sibling (+)
+       - Compound (tag.class1.class2)
+       ===================================================================== */
+    /* Direct Child Selector: targets only <p> directly inside #profile-header */
+    #profile-header > p {
+      color: #cbd5e1;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    /* Compound Selector: targets <span> having BOTH .badge AND .verified */
+    span.badge.verified {
+      background-color: #059669;
+      color: #ffffff;
+    }
+
+    /* Adjacent Sibling Selector: styles the first <p> immediately after <h2> */
+    h2 + p {
+      color: #475569;
+      font-style: italic;
+    }
+
+    /* Descendant Selector: targets <li> inside .skills-list */
+    .skills-list li {
+      display: inline-block;
+      list-style: none;
+    }
+
+    /* Descendant Selector: styles table cells inside #academics */
+    #academics table td:first-child {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* Two-column layout using simple inline-block boxes */
+    .info-grid > div {
+      display: inline-block;
+      vertical-align: top;
+      width: 48%;
+      margin-right: 1%;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       5. ATTRIBUTE SELECTORS (Specificity: 0,1,0)
+       Targets elements based on the presence or value of HTML attributes.
+       ===================================================================== */
+    /* Prefix Attribute Selector: links starting with "mailto:" */
+    a[href^="mailto:"] {
+      color: #4f46e5;
+      font-weight: 600;
+      border-bottom: 1px dashed #4f46e5;
+    }
+
+    /* Exact Attribute Selector: external links opening in a new tab */
+    a[target="_blank"] {
+      display: inline-block;
+      margin-top: 6px;
+      margin-right: 10px;
+      padding: 5px 12px;
+      background-color: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Data Attribute Selector: highlights advanced technical skills */
+    span[data-level="advanced"] {
+      background-color: #eef2ff;
+      border-color: #6366f1;
+      color: #3730a3;
+    }
+
+    /* Data Attribute Selector: highlights A+ grade rows in the table */
+    tr[data-grade="A+"] {
+      background-color: #f0fdf4;
+    }
+
+    /* =====================================================================
+       6. CSS SPECIFICITY DEMONSTRATION
+       All three rules below target the text color of #special-note:
+         1) Element selector:  p               -> Specificity (0,0,1)
+         2) Class selector:    .highlight-text -> Specificity (0,1,0)
+         3) ID selector:       #special-note   -> Specificity (1,0,0) [WINS]
+       ===================================================================== */
+    .highlight-text {
+      color: #4f46e5;
+      font-weight: 600;
+    }
+
+    #special-note {
+      color: #059669;
+      background-color: #ecfdf5;
+      border-left: 4px solid #059669;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-style: normal;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 10px;
+    }
+
+    /* Clean Single-Page Print Layout */
+    @page {
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      #profile-header {
+        padding: 16px 20px;
+        margin-bottom: 12px;
+      }
+      .profile-card {
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page-wrapper">
+
+    <!-- Header Section (Demonstrates ID, Direct Child >, and Compound Selectors) -->
+    <header id="profile-header">
+      <h1 id="student-name">Naitik Chauhan</h1>
+      <p>B.Tech in Computer Science &amp; Engineering • Semester II • Roll No: 2610990191</p>
+      <div>
+        <span class="badge verified">Verified Student</span>
+        <span class="badge">Batch 2026–2030</span>
+        <span class="badge">Class Representative</span>
+      </div>
+    </header>
+
+    <!-- Personal & Contact Details (Demonstrates Inheritance, Direct Child, and Attribute Selectors) -->
+    <section class="profile-card">
+      <h2>Personal &amp; Contact Information</h2>
+      <p>All text inside this card automatically inherits font-family, color, and line-height from the body element.</p>
+
+      <div class="info-grid">
+        <div><strong>Department:</strong> Computer Science &amp; Engineering</div>
+        <div><strong>Current CGPA:</strong> <span id="cgpa-highlight">9.14 / 10.0</span></div>
+        <div><strong>University Email:</strong> <a href="mailto:naitik.chauhan@univ.edu.in">naitik.chauhan@univ.edu.in</a></div>
+        <div><strong>Location:</strong> Chandigarh, India</div>
+      </div>
+
+      <div>
+        <a href="https://github.com" target="_blank">GitHub Portfolio ↗</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn Profile ↗</a>
+      </div>
+    </section>
+
+    <!-- Technical Skills (Demonstrates Descendant Selector & [data-level] Attribute Selector) -->
+    <section class="profile-card">
+      <h2>Technical Skills</h2>
+      <p>Highlighted tags use the attribute selector <code>span[data-level="advanced"]</code>.</p>
+      <ul class="skills-list">
+        <li><span class="skill-tag" data-level="advanced">HTML5 &amp; CSS3</span></li>
+        <li><span class="skill-tag" data-level="advanced">Data Structures (C++)</span></li>
+        <li><span class="skill-tag" data-level="advanced">Python</span></li>
+        <li><span class="skill-tag" data-level="intermediate">SQL &amp; DBMS</span></li>
+        <li><span class="skill-tag" data-level="intermediate">JavaScript</span></li>
+        <li><span class="skill-tag" data-level="intermediate">Git &amp; Linux</span></li>
+      </ul>
+    </section>
+
+    <!-- Semester Performance Table (Demonstrates Descendant & [data-grade="A+"] Attribute Selectors) -->
+    <section id="academics" class="profile-card">
+      <h2>Semester II Academic Record</h2>
+      <p>Rows with an A+ grade are highlighted using <code>tr[data-grade="A+"]</code>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Course Code</th>
+            <th>Subject Name</th>
+            <th>Credits</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-grade="A+">
+            <td>CS-301</td>
+            <td>Foundations of Computer Science</td>
+            <td>4</td>
+            <td>A+</td>
+          </tr>
+          <tr data-grade="A">
+            <td>CS-302</td>
+            <td>Structured Programming Concepts</td>
+            <td>4</td>
+            <td>A</td>
+          </tr>
+          <tr data-grade="A+">
+            <td>CS-303</td>
+            <td>Linear Algebra and Calculus</td>
+            <td>4</td>
+            <td>A+</td>
+          </tr>
+          <tr data-grade="A+">
+            <td>CS-304</td>
+            <td>Introduction to Web Technologies</td>
+            <td>4</td>
+            <td>A+</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer-note">
+      Student Profile Webpage • Pure HTML5 &amp; CSS3 Selectors, Specificity &amp; Inheritance
+    </footer>
+
+  </div>
+
+</body>
+</html>
